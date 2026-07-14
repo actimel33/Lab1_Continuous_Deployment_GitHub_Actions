@@ -1,0 +1,18 @@
+# dependencies
+node_modules/
+
+# minikube installer binary (downloaded locally, 129 MB)
+minikube-linux-amd64
+
+# logs
+npm-debug.log*
+*.log
+
+# env / secrets
+.env
+.env.*
+
+# editor / OS
+.vscode/
+.idea/
+.DS_Store
