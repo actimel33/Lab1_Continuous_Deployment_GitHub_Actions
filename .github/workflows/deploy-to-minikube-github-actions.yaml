@@ -20,9 +20,13 @@ jobs:
           echo -n "verifying images:"
           docker images         
     - name: Deploy to minikube
-      run:
-        kubectl apply -f k8s-node-app.yaml
+      run: kubectl apply -f k8s-node-app.yaml
+    - name: Wait for rollout
+      run: kubectl rollout status deployment/nodejs-app --timeout=90s
     - name: Test service URLs
       run: |
           minikube service list
-          minikube service nodejs-app --url
+          NODE_PORT=$(kubectl get svc nodejs-app -o jsonpath='{.spec.ports[0].nodePort}')
+          APP_URL="http://$(minikube ip):${NODE_PORT}"
+          echo "App URL: ${APP_URL}"
+          curl -s "${APP_URL}" | grep "Hello World"
